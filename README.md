@@ -58,13 +58,29 @@ Trust-forward, concierge-led home services marketplace for Metro Atlanta (25-mil
 | `npm run db:seed`  | Seed DB (Atlanta, taxonomy, sample vendor, admin) |
 | `npm run db:studio`| Open Prisma Studio   |
 
+## Services taxonomy
+
+The app uses a **single source-of-truth** taxonomy for categories, subcategories, tags, and intake questions.
+
+- **Seed data:** `src/data/services-taxonomy.seed.json` — 15 categories, 91 subcategories, with tags and 6–11 intake questions each. Validated with Zod (`src/lib/taxonomy-schema.ts`).
+- **Seed flow:** `prisma/seed.ts` calls `seedTaxonomyFromJson()` first; if the JSON loads, it upserts categories, subcategories, tags, and intake questions (idempotent). Otherwise the legacy ALLY_SEED taxonomy is used.
+- **APIs:**
+  - `GET /api/taxonomy` — full tree
+  - `GET /api/taxonomy/categories` — categories only
+  - `GET /api/taxonomy/subcategories?categorySlug=` — subcategories for a category
+  - `GET /api/taxonomy/questions?subcategorySlug=&categorySlug=` — intake questions for a subcategory
+  - `POST /api/leads` — submit lead payload: `{ categorySlug, subcategorySlug, answers, contact: { name, phone, email } }` (Zod-validated; creates `ServiceRequest` and invites).
+- **Request flow:** `/request` — step 1: select category → step 2: select subcategory → step 3: dynamic intake form (questions from API) → step 4: review + submit. Intake question types: text, textarea, select, number, date, time_window, phone, email, address, yes_no, photo_upload; optional conditionals and mapping (stored in validation JSON).
+
 ## Project layout
 
 - `src/app/` — Routes (consumer, vendor, admin, auth, policy pages)
 - `src/components/` — UI and domain components
-- `src/lib/` — DB, auth, analytics, market gating, taxonomy
+- `src/lib/` — DB, auth, analytics, market gating, taxonomy (schema + load-taxonomy)
+- `src/data/services-taxonomy.seed.json` — Taxonomy seed (categories, subcategories, tags, intake questions)
 - `prisma/schema.prisma` — Full data model
-- `prisma/seed.ts` — Atlanta market, categories/subcategories, intake questions, typical pricing, sample vendor, admin user
+- `prisma/seed.ts` — Atlanta market, taxonomy from JSON (or ALLY_SEED), typical pricing, sample vendor, admin user
+- `prisma/seed-taxonomy-from-json.ts` — Idempotent taxonomy loader from JSON
 
 ## Expansion
 

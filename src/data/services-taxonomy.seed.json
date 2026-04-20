@@ -1,0 +1,994 @@
+{
+  "version": "2026-02-23",
+  "categories": [
+    {
+      "slug": "cleaning-air-quality",
+      "name": "Cleaning & Air Quality",
+      "description": "Home cleaning, surfaces, vents, and indoor air quality.",
+      "sortOrder": 10,
+      "subcategories": [
+        {
+          "slug": "house-cleaning",
+          "displayName": "House Cleaning (recurring/deep/move-out)",
+          "description": "Recurring, deep, move-out, and one-time cleaning.",
+          "tags": ["recurring", "deep-clean", "move-out", "maid", "sanitizing", "pet-hair", "weekly", "biweekly", "one-time"],
+          "intakeQuestions": [
+            { "id": "cleaning_type", "label": "What kind of cleaning do you need?", "type": "select", "required": true, "options": [{ "value": "standard", "label": "Standard cleaning" }, { "value": "deep", "label": "Deep cleaning" }, { "value": "move_out", "label": "Move out cleaning" }, { "value": "post_construction", "label": "Post-construction cleaning" }, { "value": "vacation_rental", "label": "Vacation rental cleaning" }] },
+            { "id": "bedrooms", "label": "How many bedrooms are there?", "type": "select", "required": true, "options": [{ "value": "1", "label": "1 bedroom" }, { "value": "2", "label": "2 bedrooms" }, { "value": "3", "label": "3 bedrooms" }, { "value": "4", "label": "4 bedrooms" }, { "value": "5", "label": "5 bedrooms" }, { "value": "6", "label": "6 bedrooms" }] },
+            { "id": "property_type", "label": "Property type", "type": "select", "required": false, "options": [{ "value": "single_family", "label": "Single family" }, { "value": "townhome", "label": "Townhome" }, { "value": "condo", "label": "Condo" }, { "value": "apartment", "label": "Apartment" }] },
+            { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+            { "id": "time_window", "label": "Preferred date and time window", "type": "time_window", "required": true },
+            { "id": "photos", "label": "Upload photos (optional)", "type": "photo_upload", "required": false },
+            { "id": "add_ons", "label": "Add-ons", "type": "multi_select", "required": false, "helpText": "Select any add-on services you'd like included.", "options": [{ "value": "inside_fridge", "label": "Inside fridge" }, { "value": "inside_oven", "label": "Inside oven" }, { "value": "laundry", "label": "Laundry / wash & fold" }, { "value": "windows_interior", "label": "Windows (interior)" }, { "value": "baseboards", "label": "Baseboards" }, { "value": "garage_sweep", "label": "Garage sweep" }] },
+            { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false },
+            { "id": "pets", "label": "Any pets in the home?", "type": "yes_no", "required": true }
+          ],
+          "quoteOnly": false,
+          "requirePhotos": false
+        },
+        {
+          "slug": "carpet-cleaning",
+          "displayName": "Carpet Cleaning",
+          "description": "Professional carpet and rug cleaning.",
+          "tags": ["carpet", "rug", "steam", "stain", "odor", "high-traffic", "pet-stains"],
+          "intakeQuestions": [
+            { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+            { "id": "address", "label": "Service address", "type": "address", "required": true },
+            { "id": "approx_sqft", "label": "Approximate carpet area (sq ft)", "type": "number", "required": true, "min": 50, "max": 10000 },
+            { "id": "rooms", "label": "Number of rooms/areas", "type": "select", "required": true, "options": [{ "value": "1", "label": "1 room" }, { "value": "2_3", "label": "2-3 rooms" }, { "value": "4_plus", "label": "4+" }] },
+            { "id": "stains", "label": "Any tough stains or pet odors?", "type": "yes_no", "required": true },
+            { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+            { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+            { "id": "property_type", "label": "Property type", "type": "select", "required": false, "options": [{ "value": "single_family", "label": "Single family" }, { "value": "townhome", "label": "Townhome" }, { "value": "condo", "label": "Condo" }, { "value": "apartment", "label": "Apartment" }] },
+            { "id": "photos", "label": "Photos of carpet (optional)", "type": "photo_upload", "required": false },
+            { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+          ]
+        },
+        {
+          "slug": "upholstery-cleaning",
+          "displayName": "Upholstery Cleaning",
+          "description": "Fabric and upholstery cleaning.",
+          "tags": ["upholstery", "fabric", "sofa", "chair", "furniture", "stain", "pet-hair"],
+          "intakeQuestions": [
+            { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+            { "id": "address", "label": "Service address", "type": "address", "required": true },
+            { "id": "pieces", "label": "How many pieces need cleaning?", "type": "select", "required": true, "options": [{ "value": "1", "label": "1 piece" }, { "value": "2_3", "label": "2-3 pieces" }, { "value": "4_plus", "label": "4+" }] },
+            { "id": "fabric_type", "label": "Fabric type (if known)", "type": "select", "required": false, "options": [{ "value": "unknown", "label": "Not sure" }, { "value": "cotton", "label": "Cotton" }, { "value": "microfiber", "label": "Microfiber" }, { "value": "leather", "label": "Leather" }] },
+            { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+            { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+            { "id": "photos", "label": "Photos (optional)", "type": "photo_upload", "required": false },
+            { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+          ]
+        },
+        {
+          "slug": "tile-grout-cleaning",
+          "displayName": "Tile & Grout Cleaning",
+          "description": "Tile and grout cleaning and sealing.",
+          "tags": ["tile", "grout", "bathroom", "kitchen", "floor", "seal", "stain"],
+          "intakeQuestions": [
+            { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+            { "id": "address", "label": "Service address", "type": "address", "required": true },
+            { "id": "area_sqft", "label": "Approximate tile area (sq ft)", "type": "number", "required": true, "min": 10, "max": 5000 },
+            { "id": "rooms", "label": "Where is the tile?", "type": "multi_select", "required": false, "options": [{ "value": "bathroom", "label": "Bathroom" }, { "value": "kitchen", "label": "Kitchen" }, { "value": "entry", "label": "Entry" }, { "value": "other", "label": "Other" }] },
+            { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+            { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+            { "id": "photos", "label": "Photos (optional)", "type": "photo_upload", "required": false },
+            { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+          ]
+        },
+        {
+          "slug": "pressure-washing",
+          "displayName": "Pressure Washing",
+          "description": "Exterior pressure washing for driveways, siding, decks.",
+          "tags": ["pressure-washing", "driveway", "siding", "deck", "exterior", "concrete", "patio"],
+          "intakeQuestions": [
+            { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+            { "id": "address", "label": "Service address", "type": "address", "required": true },
+            { "id": "surfaces", "label": "What needs to be pressure washed?", "type": "multi_select", "required": true, "options": [{ "value": "driveway", "label": "Driveway" }, { "value": "siding", "label": "House siding" }, { "value": "deck", "label": "Deck" }, { "value": "patio", "label": "Patio" }, { "value": "fence", "label": "Fence" }, { "value": "other", "label": "Other" }] },
+            { "id": "approx_sqft", "label": "Approximate area (sq ft)", "type": "number", "required": false, "min": 100, "max": 10000 },
+            { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+            { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+            { "id": "water_access", "label": "Is there an outdoor water spigot?", "type": "yes_no", "required": true },
+            { "id": "photos", "label": "Photos of area (required for accurate quote)", "type": "photo_upload", "required": true },
+            { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+          ]
+        },
+        {
+          "slug": "window-cleaning",
+          "displayName": "Window Cleaning",
+          "description": "Interior and exterior window cleaning.",
+          "tags": ["windows", "interior", "exterior", "residential", "streak-free", "screens"],
+          "intakeQuestions": [
+            { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+            { "id": "address", "label": "Service address", "type": "address", "required": true },
+            { "id": "scope", "label": "Interior, exterior, or both?", "type": "select", "required": true, "options": [{ "value": "interior", "label": "Interior only" }, { "value": "exterior", "label": "Exterior only" }, { "value": "both", "label": "Both" }] },
+            { "id": "window_count", "label": "Approximate number of windows", "type": "select", "required": true, "options": [{ "value": "1_5", "label": "1-5" }, { "value": "6_15", "label": "6-15" }, { "value": "16_30", "label": "16-30" }, { "value": "30_plus", "label": "30+" }] },
+            { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+            { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+            { "id": "photos", "label": "Photos (optional)", "type": "photo_upload", "required": false },
+            { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+          ]
+        },
+        {
+          "slug": "dryer-vent-cleaning",
+          "displayName": "Dryer Vent Cleaning",
+          "description": "Dryer vent and duct cleaning for safety and efficiency.",
+          "tags": ["dryer", "vent", "lint", "fire-safety", "efficiency", "duct"],
+          "intakeQuestions": [
+            { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+            { "id": "address", "label": "Service address", "type": "address", "required": true },
+            { "id": "vent_length", "label": "Do you know approximate vent length?", "type": "select", "required": false, "options": [{ "value": "short", "label": "Short (under 15 ft)" }, { "value": "medium", "label": "Medium (15-25 ft)" }, { "value": "long", "label": "Long (25+ ft)" }, { "value": "unknown", "label": "Not sure" }] },
+            { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+            { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+            { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+          ]
+        },
+        {
+          "slug": "air-duct-cleaning",
+          "displayName": "Air Duct Cleaning",
+          "description": "HVAC duct cleaning for better air quality.",
+          "tags": ["ducts", "hvac", "allergies", "dust", "indoor-air", "vents"],
+          "intakeQuestions": [
+            { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+            { "id": "address", "label": "Service address", "type": "address", "required": true },
+            { "id": "home_size", "label": "Approximate home size", "type": "select", "required": true, "options": [{ "value": "small", "label": "Under 1,500 sq ft" }, { "value": "medium", "label": "1,500-3,000 sq ft" }, { "value": "large", "label": "3,000+ sq ft" }] },
+            { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+            { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+            { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+          ]
+        },
+        {
+          "slug": "chimney-cleaning-inspection",
+          "displayName": "Chimney Cleaning / Inspection",
+          "description": "Chimney sweep and inspection services.",
+          "tags": ["chimney", "inspection", "sweep", "fireplace", "safety", "creosote"],
+          "intakeQuestions": [
+            { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+            { "id": "address", "label": "Service address", "type": "address", "required": true },
+            { "id": "service_type", "label": "What do you need?", "type": "select", "required": true, "options": [{ "value": "cleaning", "label": "Cleaning" }, { "value": "inspection", "label": "Inspection" }, { "value": "both", "label": "Both" }] },
+            { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+            { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+            { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+          ]
+        },
+        {
+          "slug": "mold-inspection",
+          "displayName": "Mold Inspection (non-remediation)",
+          "description": "Mold inspection and assessment only.",
+          "tags": ["mold", "inspection", "assessment", "non-remediation", "air-quality"],
+          "intakeQuestions": [
+            { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+            { "id": "address", "label": "Service address", "type": "address", "required": true },
+            { "id": "area", "label": "Where is the concern?", "type": "select", "required": false, "options": [{ "value": "basement", "label": "Basement" }, { "value": "bathroom", "label": "Bathroom" }, { "value": "attic", "label": "Attic" }, { "value": "multiple", "label": "Multiple areas" }, { "value": "unknown", "label": "Not sure" }] },
+            { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+            { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+            { "id": "photos", "label": "Photos of area (helpful)", "type": "photo_upload", "required": false },
+            { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+          ]
+        },
+        {
+          "slug": "air-quality-testing",
+          "displayName": "Air Quality Testing",
+          "description": "Indoor air quality testing and assessment.",
+          "tags": ["air-quality", "testing", "allergens", "indoor", "assessment"],
+          "intakeQuestions": [
+            { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+            { "id": "address", "label": "Service address", "type": "address", "required": true },
+            { "id": "home_size", "label": "Approximate home size (sq ft)", "type": "number", "required": false, "min": 500, "max": 10000 },
+            { "id": "concerns", "label": "Primary concerns", "type": "multi_select", "required": false, "options": [{ "value": "allergies", "label": "Allergies" }, { "value": "odor", "label": "Odors" }, { "value": "mold", "label": "Mold concern" }, { "value": "general", "label": "General wellness" }] },
+            { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+            { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+            { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "pest-control",
+      "name": "Pest Control",
+      "description": "General pest, termite, rodent, mosquito, bed bug, wildlife.",
+      "sortOrder": 20,
+      "subcategories": [
+        { "slug": "general-pest-control", "displayName": "General Pest Control", "tags": ["pest", "general", "spray", "prevention", "ants", "roaches", "interior", "exterior"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "pest_type", "label": "What type of pest?", "type": "select", "required": true, "options": [{ "value": "ants", "label": "Ants" }, { "value": "roaches", "label": "Roaches" }, { "value": "spiders", "label": "Spiders" }, { "value": "other", "label": "Other" }] },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "property_type", "label": "Property type", "type": "select", "required": false, "options": [{ "value": "single_family", "label": "Single family" }, { "value": "condo", "label": "Condo" }, { "value": "apartment", "label": "Apartment" }] },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "termite-inspection-treatment", "displayName": "Termite Inspection / Treatment", "tags": ["termite", "inspection", "treatment", "damage", "prevention"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "service_type", "label": "Inspection or treatment?", "type": "select", "required": true, "options": [{ "value": "inspection", "label": "Inspection" }, { "value": "treatment", "label": "Treatment" }] },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "rodent-control-exclusion", "displayName": "Rodent Control / Exclusion", "tags": ["rodent", "mouse", "rat", "exclusion", "sealing", "traps"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "mosquito-control", "displayName": "Mosquito Control", "tags": ["mosquito", "spray", "yard", "prevention", "standing-water"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "yard_size", "label": "Approximate yard size", "type": "select", "required": false, "options": [{ "value": "small", "label": "Small" }, { "value": "medium", "label": "Medium" }, { "value": "large", "label": "Large" }] },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "bed-bug-treatment", "displayName": "Bed Bug Treatment (partnered)", "tags": ["bed-bug", "treatment", "inspection", "heat", "partnered"], "quoteOnly": true, "requirePhotos": true, "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "photos", "label": "Photos of affected areas (required)", "type": "photo_upload", "required": true },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "wildlife-removal-basic", "displayName": "Wildlife Removal (basic)", "tags": ["wildlife", "removal", "squirrel", "raccoon", "exclusion"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "animal", "label": "What type of animal?", "type": "select", "required": true, "options": [{ "value": "squirrel", "label": "Squirrel" }, { "value": "raccoon", "label": "Raccoon" }, { "value": "bird", "label": "Bird" }, { "value": "other", "label": "Other" }] },
+          { "id": "location", "label": "Where is the animal?", "type": "select", "required": false, "options": [{ "value": "attic", "label": "Attic" }, { "value": "wall", "label": "Wall" }, { "value": "outside", "label": "Outside" }] },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]}
+      ]
+    },
+    {
+      "slug": "lawn-outdoor",
+      "name": "Lawn & Outdoor",
+      "description": "Lawn mowing, landscaping, trees, sprinklers, sod.",
+      "sortOrder": 30,
+      "subcategories": [
+        { "slug": "lawn-mowing", "displayName": "Lawn Mowing (recurring)", "description": "Recurring lawn mowing.", "tags": ["lawn", "mowing", "recurring", "grass", "weekly", "biweekly", "edging", "trimming", "residential"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "lot_size", "label": "Lot size", "type": "select", "required": true, "options": [{ "value": "small", "label": "Small (under 0.25 acre)" }, { "value": "medium", "label": "Medium (0.25–0.5 acre)" }, { "value": "large", "label": "Large (0.5+ acre)" }] },
+          { "id": "frequency", "label": "How often?", "type": "select", "required": true, "options": [{ "value": "weekly", "label": "Every week" }, { "value": "biweekly", "label": "Every 2 weeks" }, { "value": "monthly", "label": "Once a month" }] },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "property_type", "label": "Property type", "type": "select", "required": false, "options": [{ "value": "single_family", "label": "Single family" }, { "value": "townhome", "label": "Townhome" }, { "value": "condo", "label": "Condo" }] },
+          { "id": "photos", "label": "Photos of yard (optional)", "type": "photo_upload", "required": false },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "leaf-cleanup", "displayName": "Leaf Cleanup", "description": "Leaf removal and cleanup.", "tags": ["leaves", "cleanup", "fall", "raking", "bagging", "haul-away", "yard"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "lot_size", "label": "Lot size", "type": "select", "required": true, "options": [{ "value": "small", "label": "Small" }, { "value": "medium", "label": "Medium" }, { "value": "large", "label": "Large" }] },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "mulch-refresh", "displayName": "Mulch Refresh", "description": "Mulch installation and refresh.", "tags": ["mulch", "beds", "landscaping", "refresh", "delivery", "spread"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "area_sqft", "label": "Approximate bed area (sq ft)", "type": "number", "required": true, "min": 50, "max": 5000 },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "bush-hedge-trimming", "displayName": "Bush / Hedge Trimming", "description": "Hedge and shrub trimming.", "tags": ["hedge", "bush", "trimming", "shrub", "landscape", "shaping"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "photos", "label": "Photos of hedges (optional)", "type": "photo_upload", "required": false },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "yard-cleanup-haul-away", "displayName": "Yard Cleanup / Haul-away", "description": "Yard debris cleanup and haul-away.", "tags": ["yard", "cleanup", "haul", "debris", "branches", "brush"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "photos", "label": "Photos (optional)", "type": "photo_upload", "required": false },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "aeration-overseeding", "displayName": "Aeration & Overseeding", "description": "Lawn aeration and overseeding.", "tags": ["aeration", "overseeding", "lawn", "core", "grass", "rejuvenation"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "sqft", "label": "Lawn area (sq ft)", "type": "number", "required": true, "min": 1000, "max": 50000 },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "sod-installation", "displayName": "Sod Installation", "description": "Sod installation.", "tags": ["sod", "lawn", "install", "grass", "new-lawn"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "sqft", "label": "Area to sod (sq ft)", "type": "number", "required": true, "min": 100, "max": 10000 },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "photos", "label": "Photos of area (optional)", "type": "photo_upload", "required": false },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "sprinkler-repair-basic", "displayName": "Sprinkler System Repair (basic)", "description": "Basic sprinkler repair.", "tags": ["sprinkler", "irrigation", "repair", "heads", "leaks", "zones"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "issue", "label": "What's the issue?", "type": "select", "required": true, "options": [{ "value": "leak", "label": "Leak" }, { "value": "head", "label": "Broken head" }, { "value": "zone", "label": "Zone not working" }, { "value": "other", "label": "Other" }] },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "photos", "label": "Photos (optional)", "type": "photo_upload", "required": false },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "tree-trimming-small-medium", "displayName": "Tree Trimming (small/medium)", "description": "Small to medium tree trimming.", "tags": ["tree", "trimming", "pruning", "limb", "small", "medium"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "tree_count", "label": "How many trees?", "type": "number", "required": true, "min": 1, "max": 10 },
+          { "id": "access", "label": "Access to trees", "type": "select", "required": false, "options": [{ "value": "open", "label": "Open yard" }, { "value": "fenced", "label": "Fenced" }, { "value": "tight", "label": "Tight access" }] },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "photos", "label": "Photos of trees (optional)", "type": "photo_upload", "required": false },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "stump-grinding", "displayName": "Stump Grinding (partnered)", "description": "Stump grinding via partner.", "tags": ["stump", "grinding", "removal", "partnered"], "quoteOnly": true, "requirePhotos": true, "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "stump_count", "label": "How many stumps?", "type": "number", "required": true, "min": 1, "max": 20 },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "photos", "label": "Photos of stumps (required)", "type": "photo_upload", "required": true },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]}
+      ]
+    },
+    {
+      "slug": "handyman",
+      "name": "Handyman",
+      "description": "General handyman, TV mount, assembly, drywall, doors, fixtures.",
+      "sortOrder": 40,
+      "subcategories": [
+        { "slug": "handyman-general", "displayName": "Handyman (2–6 hour jobs)", "description": "General handyman tasks.", "tags": ["handyman", "general", "repairs", "small-jobs", "fixes", "maintenance"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "job_description", "label": "Brief description of the job", "type": "textarea", "required": true },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "property_type", "label": "Property type", "type": "select", "required": false, "options": [{ "value": "single_family", "label": "Single family" }, { "value": "condo", "label": "Condo" }, { "value": "apartment", "label": "Apartment" }] },
+          { "id": "photos", "label": "Photos (optional)", "type": "photo_upload", "required": false },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "tv-mounting", "displayName": "TV Mounting", "description": "TV wall mounting.", "tags": ["tv", "mount", "wall-mount", "flat-screen", "install"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "tv_count", "label": "How many TVs?", "type": "number", "required": true, "min": 1, "max": 5 },
+          { "id": "wall_type", "label": "Wall type", "type": "select", "required": false, "options": [{ "value": "drywall", "label": "Drywall" }, { "value": "brick", "label": "Brick" }, { "value": "concrete", "label": "Concrete" }] },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "photos", "label": "Photos of wall (optional)", "type": "photo_upload", "required": false },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "furniture-assembly", "displayName": "Furniture Assembly", "description": "Furniture assembly.", "tags": ["furniture", "assembly", "ikea", "flat-pack", "build"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "item_count", "label": "How many items to assemble?", "type": "number", "required": true, "min": 1, "max": 10 },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "drywall-patch-paint-touch-up", "displayName": "Drywall Patch & Paint Touch-up", "description": "Drywall repair and paint touch-up.", "tags": ["drywall", "patch", "paint", "touch-up", "repair", "holes"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "area_count", "label": "How many areas need repair?", "type": "number", "required": true, "min": 1, "max": 20 },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "photos", "label": "Photos (optional)", "type": "photo_upload", "required": false },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "door-lock-hinge-repairs", "displayName": "Door / Lock / Hinge Repairs", "description": "Door, lock, and hinge repairs.", "tags": ["door", "lock", "hinge", "repair", "sticking", "sagging"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "issue_type", "label": "What needs repair?", "type": "select", "required": true, "options": [{ "value": "door", "label": "Door (sticking/sagging)" }, { "value": "lock", "label": "Lock" }, { "value": "hinge", "label": "Hinge" }, { "value": "multiple", "label": "Multiple" }] },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "photos", "label": "Photos (optional)", "type": "photo_upload", "required": false },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "ceiling-fan-light-fixture-install", "displayName": "Ceiling Fan / Light Fixture Install", "description": "Ceiling fan and light fixture installation (licensed where required).", "tags": ["ceiling-fan", "light", "fixture", "install", "electrical"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "item_type", "label": "What are you installing?", "type": "select", "required": true, "options": [{ "value": "ceiling_fan", "label": "Ceiling fan" }, { "value": "light", "label": "Light fixture" }, { "value": "both", "label": "Both" }] },
+          { "id": "count", "label": "How many?", "type": "number", "required": true, "min": 1, "max": 5 },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "garbage-disposal-replace", "displayName": "Garbage Disposal Replace", "description": "Garbage disposal replacement.", "tags": ["garbage-disposal", "replace", "kitchen", "plumbing"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "faucet-replace", "displayName": "Faucet Replace", "description": "Faucet replacement.", "tags": ["faucet", "replace", "kitchen", "bathroom", "plumbing"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "location", "label": "Where?", "type": "select", "required": true, "options": [{ "value": "kitchen", "label": "Kitchen" }, { "value": "bathroom", "label": "Bathroom" }, { "value": "both", "label": "Multiple" }] },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "toilet-replace-simple", "displayName": "Toilet Replace (simple swap)", "description": "Simple toilet replacement.", "tags": ["toilet", "replace", "swap", "bathroom", "plumbing"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "toilet_count", "label": "How many toilets?", "type": "number", "required": true, "min": 1, "max": 4 },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "caulking-weatherstripping", "displayName": "Caulking / Weatherstripping", "description": "Caulking and weatherstripping.", "tags": ["caulk", "weatherstripping", "seal", "draft", "windows", "doors"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "area", "label": "Where?", "type": "select", "required": true, "options": [{ "value": "windows", "label": "Windows" }, { "value": "doors", "label": "Doors" }, { "value": "bathroom", "label": "Bathroom" }, { "value": "multiple", "label": "Multiple areas" }] },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "smart-home-install", "displayName": "Smart Home Install (doorbell/thermostat)", "description": "Smart doorbell, thermostat, and similar installs.", "tags": ["smart-home", "doorbell", "thermostat", "install", "nest", "ring"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "device", "label": "What are you installing?", "type": "select", "required": true, "options": [{ "value": "doorbell", "label": "Video doorbell" }, { "value": "thermostat", "label": "Smart thermostat" }, { "value": "both", "label": "Multiple devices" }] },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]}
+      ]
+    },
+    {
+      "slug": "plumbing",
+      "name": "Plumbing",
+      "description": "Leaks, drains, water heater, toilet, faucet, sump pump.",
+      "sortOrder": 50,
+      "subcategories": [
+        { "slug": "leak-detection-repair", "displayName": "Leak Detection / Repair (basic)", "description": "Basic leak detection and repair.", "tags": ["leak", "detection", "repair", "pipe", "drip", "water"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "location", "label": "Where is the leak?", "type": "select", "required": true, "options": [{ "value": "under_sink", "label": "Under sink" }, { "value": "pipe", "label": "Pipe" }, { "value": "toilet", "label": "Toilet" }, { "value": "other", "label": "Other" }] },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "photos", "label": "Photos (optional)", "type": "photo_upload", "required": false },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "clogged-drain-snaking", "displayName": "Clogged Drain / Snaking", "description": "Drain cleaning and snaking.", "tags": ["drain", "clog", "snake", "sewer", "cleanout"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "drain_location", "label": "Which drain?", "type": "select", "required": true, "options": [{ "value": "kitchen", "label": "Kitchen" }, { "value": "bathroom", "label": "Bathroom" }, { "value": "main", "label": "Main line" }, { "value": "multiple", "label": "Multiple" }] },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "water-heater-repair-replace", "displayName": "Water Heater Repair/Replace", "description": "Water heater repair or replacement.", "tags": ["water-heater", "repair", "replace", "tank", "tankless"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "service_type", "label": "Repair or replace?", "type": "select", "required": true, "options": [{ "value": "repair", "label": "Repair" }, { "value": "replace", "label": "Replace" }] },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "toilet-repair", "displayName": "Toilet Repair", "description": "Toilet repair (not full replace).", "tags": ["toilet", "repair", "running", "clog", "flapper", "flush"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "issue", "label": "What's the issue?", "type": "select", "required": true, "options": [{ "value": "running", "label": "Running constantly" }, { "value": "clog", "label": "Clogged" }, { "value": "leak", "label": "Leaking" }, { "value": "other", "label": "Other" }] },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "faucet-fixture-repair", "displayName": "Faucet / Fixture Repair", "description": "Faucet and fixture repair.", "tags": ["faucet", "fixture", "repair", "drip", "kitchen", "bathroom"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "sump-pump-replace", "displayName": "Sump Pump Replace", "description": "Sump pump replacement.", "tags": ["sump-pump", "replace", "basement", "flood-prevention"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "water-filtration-softener-install", "displayName": "Water Filtration / Softener Install (partnered)", "description": "Water filtration and softener install via partner.", "tags": ["water-softener", "filtration", "install", "partnered"], "quoteOnly": true, "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "system_type", "label": "What do you need?", "type": "select", "required": true, "options": [{ "value": "softener", "label": "Water softener" }, { "value": "filter", "label": "Filtration" }, { "value": "both", "label": "Both" }] },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "photos", "label": "Photos of install area (optional)", "type": "photo_upload", "required": false },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]}
+      ]
+    },
+    {
+      "slug": "electrical",
+      "name": "Electrical",
+      "description": "Outlets, switches, lights, ceiling fan, panel, EV charger, detectors.",
+      "sortOrder": 60,
+      "subcategories": [
+        { "slug": "outlet-switch-replace", "displayName": "Outlet / Switch Replace", "description": "Outlet and switch replacement.", "tags": ["outlet", "switch", "electrical", "replace", "gfci"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "count", "label": "How many outlets/switches?", "type": "number", "required": true, "min": 1, "max": 20 },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "light-fixture-install", "displayName": "Light Fixture Install", "description": "Light fixture installation.", "tags": ["light", "fixture", "install", "chandelier", "ceiling"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "count", "label": "How many fixtures?", "type": "number", "required": true, "min": 1, "max": 10 },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "ceiling-fan-install", "displayName": "Ceiling Fan Install", "description": "Ceiling fan installation.", "tags": ["ceiling-fan", "install", "electrical"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "count", "label": "How many fans?", "type": "number", "required": true, "min": 1, "max": 5 },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "breaker-panel-diagnosis", "displayName": "Breaker / Panel Diagnosis", "description": "Breaker and panel diagnosis.", "tags": ["breaker", "panel", "electrical", "diagnosis", "trip"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "issue", "label": "What's happening?", "type": "select", "required": true, "options": [{ "value": "tripping", "label": "Breaker keeps tripping" }, { "value": "no_power", "label": "No power in area" }, { "value": "inspection", "label": "Panel inspection" }] },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "ev-charger-install", "displayName": "EV Charger Install (partnered/licensed)", "description": "EV charger installation via partner.", "tags": ["ev", "charger", "electric-vehicle", "install", "partnered"], "quoteOnly": true, "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "photos", "label": "Photos of garage/panel (optional)", "type": "photo_upload", "required": false },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "smoke-co-detector-install", "displayName": "Smoke/CO Detector Install", "description": "Smoke and CO detector installation.", "tags": ["smoke-detector", "co-detector", "install", "safety"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "count", "label": "How many detectors?", "type": "number", "required": true, "min": 1, "max": 15 },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]}
+      ]
+    },
+    {
+      "slug": "hvac",
+      "name": "Heating & Cooling (HVAC)",
+      "description": "HVAC tune-up, AC/furnace repair, thermostat, mini-split, replacement.",
+      "sortOrder": 70,
+      "subcategories": [
+        { "slug": "hvac-tune-up", "displayName": "HVAC Tune-Up / Maintenance", "description": "HVAC maintenance and tune-up.", "tags": ["hvac", "tune-up", "maintenance", "ac", "furnace", "annual"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "system_type", "label": "What type of system?", "type": "select", "required": true, "options": [{ "value": "ac", "label": "AC" }, { "value": "furnace", "label": "Furnace" }, { "value": "both", "label": "Both" }] },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "ac-repair", "displayName": "AC Repair (service call)", "description": "AC repair service call.", "tags": ["ac", "repair", "cooling", "not-cooling", "refrigerant"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "issue", "label": "What's the issue?", "type": "select", "required": true, "options": [{ "value": "no_cool", "label": "Not cooling" }, { "value": "no_run", "label": "Not running" }, { "value": "noise", "label": "Strange noise" }, { "value": "other", "label": "Other" }] },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "furnace-repair", "displayName": "Furnace Repair (service call)", "description": "Furnace repair service call.", "tags": ["furnace", "repair", "heating", "no-heat", "pilot"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "issue", "label": "What's the issue?", "type": "select", "required": true, "options": [{ "value": "no_heat", "label": "No heat" }, { "value": "no_run", "label": "Not running" }, { "value": "noise", "label": "Strange noise" }, { "value": "other", "label": "Other" }] },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "thermostat-install", "displayName": "Thermostat Install", "description": "Thermostat installation.", "tags": ["thermostat", "install", "smart-thermostat", "programmable"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "mini-split-service", "displayName": "Mini-split Service (partnered)", "description": "Mini-split service via partner.", "tags": ["mini-split", "ductless", "ac", "partnered"], "quoteOnly": true, "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "service_type", "label": "Repair or install?", "type": "select", "required": true, "options": [{ "value": "repair", "label": "Repair" }, { "value": "install", "label": "New install" }] },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "photos", "label": "Photos (optional)", "type": "photo_upload", "required": false },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "hvac-replacement", "displayName": "HVAC Replacement (quote-only / partner)", "description": "HVAC replacement quote via partner.", "tags": ["hvac", "replacement", "quote", "partner"], "quoteOnly": true, "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "system", "label": "Replace AC, furnace, or both?", "type": "select", "required": true, "options": [{ "value": "ac", "label": "AC" }, { "value": "furnace", "label": "Furnace" }, { "value": "both", "label": "Both" }] },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "photos", "label": "Photos of current system (optional)", "type": "photo_upload", "required": false },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]}
+      ]
+    },
+    {
+      "slug": "appliance-repair",
+      "name": "Appliance Repair",
+      "description": "Washer, dryer, refrigerator, dishwasher, oven, microwave repair.",
+      "sortOrder": 80,
+      "subcategories": [
+        { "slug": "washer-dryer-repair", "displayName": "Washer/Dryer Repair", "description": "Washer and dryer repair.", "tags": ["washer", "dryer", "repair", "laundry", "not-spinning", "leak"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "appliance", "label": "Washer or dryer?", "type": "select", "required": true, "options": [{ "value": "washer", "label": "Washer" }, { "value": "dryer", "label": "Dryer" }] },
+          { "id": "issue", "label": "What's the issue?", "type": "select", "required": true, "options": [{ "value": "not_spin", "label": "Not spinning" }, { "value": "leak", "label": "Leaking" }, { "value": "no_run", "label": "Won't run" }, { "value": "other", "label": "Other" }] },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "refrigerator-repair", "displayName": "Refrigerator Repair", "description": "Refrigerator repair.", "tags": ["refrigerator", "repair", "not-cooling", "ice-maker", "freezer"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "issue", "label": "What's the issue?", "type": "select", "required": true, "options": [{ "value": "not_cool", "label": "Not cooling" }, { "value": "ice_maker", "label": "Ice maker" }, { "value": "noise", "label": "Noise" }, { "value": "other", "label": "Other" }] },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "dishwasher-repair", "displayName": "Dishwasher Repair", "description": "Dishwasher repair.", "tags": ["dishwasher", "repair", "leak", "not-draining", "not-cleaning"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "issue", "label": "What's the issue?", "type": "select", "required": true, "options": [{ "value": "leak", "label": "Leaking" }, { "value": "not_drain", "label": "Not draining" }, { "value": "not_clean", "label": "Not cleaning" }, { "value": "other", "label": "Other" }] },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "oven-range-repair", "displayName": "Oven/Range Repair", "description": "Oven and range repair.", "tags": ["oven", "range", "repair", "stove", "burner", "not-heating"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "issue", "label": "What's the issue?", "type": "select", "required": true, "options": [{ "value": "not_heat", "label": "Not heating" }, { "value": "burner", "label": "Burner not working" }, { "value": "ignition", "label": "Ignition" }, { "value": "other", "label": "Other" }] },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "microwave-repair", "displayName": "Microwave Repair", "description": "Microwave repair.", "tags": ["microwave", "repair", "not-heating", "turntable", "door"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "issue", "label": "What's the issue?", "type": "select", "required": true, "options": [{ "value": "not_heat", "label": "Not heating" }, { "value": "door", "label": "Door/latch" }, { "value": "turntable", "label": "Turntable" }, { "value": "other", "label": "Other" }] },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]}
+      ]
+    },
+    {
+      "slug": "painting",
+      "name": "Painting",
+      "description": "Interior, exterior, cabinet, deck/fence staining.",
+      "sortOrder": 90,
+      "subcategories": [
+        { "slug": "interior-painting", "displayName": "Interior Painting", "description": "Interior wall and trim painting.", "tags": ["interior", "painting", "walls", "trim", "rooms", "ceilings"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "rooms", "label": "How many rooms/areas?", "type": "number", "required": true, "min": 1, "max": 20 },
+          { "id": "sqft", "label": "Approximate wall area (sq ft)", "type": "number", "required": false, "min": 100, "max": 10000 },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "property_type", "label": "Property type", "type": "select", "required": false, "options": [{ "value": "single_family", "label": "Single family" }, { "value": "condo", "label": "Condo" }, { "value": "apartment", "label": "Apartment" }] },
+          { "id": "photos", "label": "Photos (optional)", "type": "photo_upload", "required": false },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "exterior-painting", "displayName": "Exterior Painting", "description": "Exterior house painting.", "tags": ["exterior", "painting", "house", "siding", "trim", "stucco"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "scope", "label": "Full house or touch-up?", "type": "select", "required": true, "options": [{ "value": "full", "label": "Full house" }, { "value": "touch_up", "label": "Touch-up" }, { "value": "trim_only", "label": "Trim only" }] },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "photos", "label": "Photos of exterior (optional)", "type": "photo_upload", "required": false },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "cabinet-painting", "displayName": "Cabinet Painting (partnered initially)", "description": "Cabinet painting via partner.", "tags": ["cabinet", "painting", "kitchen", "bathroom", "partnered"], "quoteOnly": true, "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "location", "label": "Kitchen or bathroom?", "type": "select", "required": true, "options": [{ "value": "kitchen", "label": "Kitchen" }, { "value": "bathroom", "label": "Bathroom" }, { "value": "both", "label": "Both" }] },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "photos", "label": "Photos of cabinets (optional)", "type": "photo_upload", "required": false },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "deck-fence-staining", "displayName": "Deck/Fence Staining", "description": "Deck and fence staining.", "tags": ["deck", "fence", "staining", "sealing", "wood", "outdoor"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "surface", "label": "Deck, fence, or both?", "type": "select", "required": true, "options": [{ "value": "deck", "label": "Deck" }, { "value": "fence", "label": "Fence" }, { "value": "both", "label": "Both" }] },
+          { "id": "sqft", "label": "Approximate area (sq ft)", "type": "number", "required": true, "min": 50, "max": 5000 },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "photos", "label": "Photos (optional)", "type": "photo_upload", "required": false },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]}
+      ]
+    },
+    {
+      "slug": "flooring",
+      "name": "Flooring",
+      "description": "LVP, laminate, carpet, floor repair, tile repair.",
+      "sortOrder": 100,
+      "subcategories": [
+        { "slug": "lvp-laminate-installation", "displayName": "LVP / Laminate Installation", "description": "LVP and laminate floor installation.", "tags": ["lvp", "laminate", "vinyl-plank", "flooring", "install"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "sqft", "label": "Area to cover (sq ft)", "type": "number", "required": true, "min": 50, "max": 5000 },
+          { "id": "material", "label": "LVP or laminate?", "type": "select", "required": true, "options": [{ "value": "lvp", "label": "LVP" }, { "value": "laminate", "label": "Laminate" }] },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "photos", "label": "Photos (optional)", "type": "photo_upload", "required": false },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "carpet-installation", "displayName": "Carpet Installation (partnered)", "description": "Carpet installation via partner.", "tags": ["carpet", "install", "partnered"], "quoteOnly": true, "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "sqft", "label": "Area (sq ft)", "type": "number", "required": true, "min": 50, "max": 3000 },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "floor-repair-small", "displayName": "Floor Repair (small areas)", "description": "Small area floor repair.", "tags": ["floor", "repair", "small", "squeak", "patch"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "issue", "label": "What's the issue?", "type": "select", "required": true, "options": [{ "value": "squeak", "label": "Squeaky floor" }, { "value": "patch", "label": "Patch/damage" }, { "value": "other", "label": "Other" }] },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "photos", "label": "Photos (optional)", "type": "photo_upload", "required": false },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "tile-repair-small", "displayName": "Tile Repair (small areas)", "description": "Small area tile repair.", "tags": ["tile", "repair", "grout", "crack", "replace"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "issue", "label": "What's needed?", "type": "select", "required": true, "options": [{ "value": "grout", "label": "Grout repair" }, { "value": "replace", "label": "Tile replace" }, { "value": "crack", "label": "Crack repair" }] },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "photos", "label": "Photos (optional)", "type": "photo_upload", "required": false },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]}
+      ]
+    },
+    {
+      "slug": "junk-removal-hauling",
+      "name": "Junk Removal & Hauling",
+      "description": "Junk removal, donation pickup, small move, moving help.",
+      "sortOrder": 110,
+      "subcategories": [
+        { "slug": "junk-removal-haul-away", "displayName": "Junk Removal / Haul-away", "description": "Junk removal and haul-away.", "tags": ["junk", "removal", "haul", "donation", "furniture", "debris"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "items", "label": "What type of items?", "type": "select", "required": true, "options": [{ "value": "furniture", "label": "Furniture" }, { "value": "appliances", "label": "Appliances" }, { "value": "general", "label": "General junk" }, { "value": "mixed", "label": "Mixed" }] },
+          { "id": "volume", "label": "Roughly how much?", "type": "select", "required": true, "options": [{ "value": "small", "label": "Small (few items)" }, { "value": "medium", "label": "Medium (room load)" }, { "value": "large", "label": "Large (multiple rooms)" }] },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "parking", "label": "Parking access", "type": "select", "required": false, "options": [{ "value": "driveway", "label": "Driveway" }, { "value": "street", "label": "Street" }, { "value": "lot", "label": "Parking lot" }] },
+          { "id": "photos", "label": "Photos of items (optional)", "type": "photo_upload", "required": false },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "donation-pickup-coordination", "displayName": "Donation Pickup Coordination", "description": "Coordinate donation pickup.", "tags": ["donation", "pickup", "charity", "furniture", "clothing"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "urgency", "label": "When do you need pickup?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "small-move-labor-only", "displayName": "Small Move (labor-only)", "description": "Labor-only small move.", "tags": ["move", "labor", "small", "furniture", "loading"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Pick-up address", "type": "address", "required": true },
+          { "id": "destination", "label": "Same location or different?", "type": "select", "required": true, "options": [{ "value": "same", "label": "Same (rearrange)" }, { "value": "different", "label": "Different address" }] },
+          { "id": "urgency", "label": "When do you need help?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "moving-help-load-unload", "displayName": "Moving Help (load/unload)", "description": "Moving help load and unload.", "tags": ["moving", "load", "unload", "truck", "labor"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Address (pick-up or drop-off)", "type": "address", "required": true },
+          { "id": "need", "label": "Load, unload, or both?", "type": "select", "required": true, "options": [{ "value": "load", "label": "Load only" }, { "value": "unload", "label": "Unload only" }, { "value": "both", "label": "Both" }] },
+          { "id": "urgency", "label": "When do you need help?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "parking", "label": "Parking access", "type": "select", "required": false, "options": [{ "value": "driveway", "label": "Driveway" }, { "value": "street", "label": "Street" }] },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]}
+      ]
+    },
+    {
+      "slug": "locks-security",
+      "name": "Locks & Security",
+      "description": "Locksmith, smart lock, door reinforcement.",
+      "sortOrder": 120,
+      "subcategories": [
+        { "slug": "locksmith", "displayName": "Locksmith (lockout/rekey/replace)", "description": "Lockout, rekey, lock replacement.", "tags": ["locksmith", "lockout", "rekey", "replace", "key", "deadbolt"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "service_type", "label": "What do you need?", "type": "select", "required": true, "options": [{ "value": "lockout", "label": "Lockout" }, { "value": "rekey", "label": "Rekey" }, { "value": "replace", "label": "Replace lock" }] },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "smart-lock-install", "displayName": "Smart Lock Install", "description": "Smart lock installation.", "tags": ["smart-lock", "install", "keyless", "keypad", "wifi"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "lock_count", "label": "How many locks?", "type": "number", "required": true, "min": 1, "max": 5 },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "door-reinforcement-strike-plate", "displayName": "Door Reinforcement / Strike plate upgrade", "description": "Door reinforcement and strike plate upgrade.", "tags": ["door", "reinforcement", "strike-plate", "security", "kick-in"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "doors", "label": "How many doors?", "type": "number", "required": true, "min": 1, "max": 10 },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]}
+      ]
+    },
+    {
+      "slug": "concrete-masonry",
+      "name": "Concrete & Masonry",
+      "description": "Driveways, patios, walkways, crack repair, trip hazard smoothing. No foundations or major structural.",
+      "sortOrder": 130,
+      "subcategories": [
+        { "slug": "driveways", "displayName": "Driveways (pour/replace/resurface)", "description": "Driveway pour, replace, or resurface.", "tags": ["driveway", "concrete", "pour", "resurface", "replace", "residential"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "scope", "label": "What do you need?", "type": "select", "required": true, "options": [{ "value": "pour", "label": "New pour" }, { "value": "replace", "label": "Replace" }, { "value": "resurface", "label": "Resurface" }] },
+          { "id": "approx_sqft", "label": "Approximate area (sq ft)", "type": "number", "required": true, "min": 100, "max": 5000 },
+          { "id": "access", "label": "Access for trucks", "type": "select", "required": true, "options": [{ "value": "easy", "label": "Easy" }, { "value": "tight", "label": "Tight" }, { "value": "no_drive", "label": "No driveway access" }] },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "photos", "label": "Photos (optional)", "type": "photo_upload", "required": false },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "patios", "displayName": "Patios (concrete or pavers — install/refresh)", "description": "Patio install or refresh.", "tags": ["patio", "concrete", "pavers", "install", "refresh", "outdoor"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "type", "label": "Concrete or pavers?", "type": "select", "required": true, "options": [{ "value": "concrete", "label": "Concrete" }, { "value": "pavers", "label": "Pavers" }] },
+          { "id": "scope", "label": "New install or refresh?", "type": "select", "required": true, "options": [{ "value": "new", "label": "New install" }, { "value": "refresh", "label": "Refresh/repair" }] },
+          { "id": "approx_sqft", "label": "Approximate area (sq ft)", "type": "number", "required": true, "min": 50, "max": 2000 },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "photos", "label": "Photos (optional)", "type": "photo_upload", "required": false },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "walkways-sidewalks", "displayName": "Walkways / Sidewalks (install/repair)", "description": "Walkway and sidewalk install or repair.", "tags": ["walkway", "sidewalk", "concrete", "install", "repair", "path"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "scope", "label": "Install or repair?", "type": "select", "required": true, "options": [{ "value": "install", "label": "New install" }, { "value": "repair", "label": "Repair" }] },
+          { "id": "linear_feet", "label": "Approximate length (linear ft)", "type": "number", "required": true, "min": 10, "max": 200 },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "photos", "label": "Photos (optional)", "type": "photo_upload", "required": false },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "concrete-crack-repair-patching", "displayName": "Concrete Crack Repair & Patching (minor)", "description": "Minor concrete crack repair and patching.", "tags": ["concrete", "crack", "patch", "repair", "minor"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "location", "label": "Where?", "type": "select", "required": true, "options": [{ "value": "driveway", "label": "Driveway" }, { "value": "patio", "label": "Patio" }, { "value": "walkway", "label": "Walkway" }, { "value": "other", "label": "Other" }] },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "photos", "label": "Photos of damage (optional)", "type": "photo_upload", "required": false },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "trip-hazard-smoothing-leveling", "displayName": "Trip Hazard Smoothing / Small Slab Leveling", "description": "Trip hazard smoothing and small slab leveling.", "tags": ["trip-hazard", "leveling", "sidewalk", "grinding", "smoothing"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "photos", "label": "Photos (optional)", "type": "photo_upload", "required": false },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "paver-repair-relevel", "displayName": "Paver Repair / Re-level", "description": "Paver repair and re-leveling.", "tags": ["paver", "repair", "re-level", "patio", "walkway"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "approx_sqft", "label": "Approximate area (sq ft)", "type": "number", "required": true, "min": 20, "max": 1000 },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "photos", "label": "Photos (optional)", "type": "photo_upload", "required": false },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]}
+      ]
+    },
+    {
+      "slug": "fences",
+      "name": "Fences",
+      "description": "Fence install and repair (wood, vinyl, chain link, aluminum, composite). No large commercial.",
+      "sortOrder": 140,
+      "subcategories": [
+        { "slug": "fence-installation", "displayName": "Fence Installation (all types)", "description": "Fence installation for all types.", "tags": ["fence", "install", "wood", "vinyl", "chain-link", "aluminum", "composite", "residential"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "material", "label": "Fence type", "type": "select", "required": true, "options": [{ "value": "wood", "label": "Wood" }, { "value": "vinyl", "label": "Vinyl" }, { "value": "chain_link", "label": "Chain link" }, { "value": "aluminum", "label": "Aluminum" }, { "value": "composite", "label": "Composite" }] },
+          { "id": "linear_feet", "label": "Approximate length (linear ft)", "type": "number", "required": true, "min": 20, "max": 500 },
+          { "id": "height", "label": "Height (ft)", "type": "select", "required": true, "options": [{ "value": "4", "label": "4 ft" }, { "value": "6", "label": "6 ft" }, { "value": "8", "label": "8 ft" }] },
+          { "id": "terrain", "label": "Terrain", "type": "select", "required": false, "options": [{ "value": "flat", "label": "Flat" }, { "value": "sloped", "label": "Sloped" }] },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "photos", "label": "Photos of area (optional)", "type": "photo_upload", "required": false },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "fence-repair", "displayName": "Fence Repair (posts/panels/gates)", "description": "Fence repair — posts, panels, gates.", "tags": ["fence", "repair", "post", "panel", "gate", "sagging"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "issue", "label": "What needs repair?", "type": "select", "required": true, "options": [{ "value": "post", "label": "Post(s)" }, { "value": "panel", "label": "Panel(s)" }, { "value": "gate", "label": "Gate" }, { "value": "multiple", "label": "Multiple" }] },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "photos", "label": "Photos (optional)", "type": "photo_upload", "required": false },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "gate-install-repair", "displayName": "Gate Installation / Repair", "description": "Gate install or repair.", "tags": ["gate", "install", "repair", "fence", "driveway", "walk-through"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "scope", "label": "Install or repair?", "type": "select", "required": true, "options": [{ "value": "install", "label": "New install" }, { "value": "repair", "label": "Repair" }] },
+          { "id": "gate_type", "label": "Gate type", "type": "select", "required": false, "options": [{ "value": "walk", "label": "Walk-through" }, { "value": "drive", "label": "Driveway" }] },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "photos", "label": "Photos (optional)", "type": "photo_upload", "required": false },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]}
+      ]
+    },
+    {
+      "slug": "gutters",
+      "name": "Gutters",
+      "description": "Gutter install, repair, downspouts, guards, and cleaning. All gutter services live here.",
+      "sortOrder": 150,
+      "subcategories": [
+        { "slug": "gutter-installation-replacement", "displayName": "Gutter Installation / Replacement", "description": "Gutter install or full replacement.", "tags": ["gutter", "install", "replacement", "seamless", "aluminum", "k-style"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "scope", "label": "Full replacement or new section?", "type": "select", "required": true, "options": [{ "value": "full", "label": "Full replacement" }, { "value": "section", "label": "New section" }] },
+          { "id": "linear_feet", "label": "Approximate linear feet", "type": "number", "required": true, "min": 20, "max": 500 },
+          { "id": "stories", "label": "Number of stories", "type": "select", "required": true, "options": [{ "value": "1", "label": "1 story" }, { "value": "2", "label": "2 stories" }, { "value": "3", "label": "3+" }] },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "photos", "label": "Photos (optional)", "type": "photo_upload", "required": false },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "gutter-repair", "displayName": "Gutter Repair (leaks, seams, pitch)", "description": "Gutter repair — leaks, seams, pitch.", "tags": ["gutter", "repair", "leak", "seam", "pitch", "sag"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "issue", "label": "What's the issue?", "type": "select", "required": true, "options": [{ "value": "leak", "label": "Leaking" }, { "value": "seam", "label": "Seam" }, { "value": "pitch", "label": "Pitch/sag" }, { "value": "multiple", "label": "Multiple" }] },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "photos", "label": "Photos (optional)", "type": "photo_upload", "required": false },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "downspout-install-repair", "displayName": "Downspout Install / Repair", "description": "Downspout install or repair.", "tags": ["downspout", "install", "repair", "drainage", "extension"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "scope", "label": "Install or repair?", "type": "select", "required": true, "options": [{ "value": "install", "label": "New install" }, { "value": "repair", "label": "Repair" }] },
+          { "id": "count", "label": "How many downspouts?", "type": "number", "required": true, "min": 1, "max": 20 },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "gutter-guards-installation", "displayName": "Gutter Guards Installation", "description": "Gutter guard installation.", "tags": ["gutter-guards", "guards", "install", "leaf-protection", "screens"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "linear_feet", "label": "Approximate linear feet", "type": "number", "required": true, "min": 20, "max": 500 },
+          { "id": "stories", "label": "Number of stories", "type": "select", "required": true, "options": [{ "value": "1", "label": "1 story" }, { "value": "2", "label": "2 stories" }, { "value": "3", "label": "3+" }] },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "photos", "label": "Photos (optional)", "type": "photo_upload", "required": false },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]},
+        { "slug": "gutter-cleaning", "displayName": "Gutter Cleaning", "description": "Gutter cleaning (all gutter services in this category).", "tags": ["gutter", "cleaning", "debris", "flush", "downspout"], "intakeQuestions": [
+          { "id": "zip", "label": "ZIP code", "type": "text", "required": true },
+          { "id": "address", "label": "Service address", "type": "address", "required": true },
+          { "id": "stories", "label": "Number of stories", "type": "select", "required": true, "options": [{ "value": "1", "label": "1 story" }, { "value": "2", "label": "2 stories" }, { "value": "3", "label": "3+" }] },
+          { "id": "urgency", "label": "When do you need service?", "type": "select", "required": true, "options": [{ "value": "same_day", "label": "Same day" }, { "value": "this_week", "label": "This week" }, { "value": "flexible", "label": "Flexible" }] },
+          { "id": "time_window", "label": "Preferred date and time", "type": "time_window", "required": true },
+          { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "required": false }
+        ]}
+      ]
+    }
+  ]
+}

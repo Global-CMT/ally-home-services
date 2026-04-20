@@ -1,24 +1,41 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import * as Progress from "@radix-ui/react-progress";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { cn } from "@/lib/utils";
+import { RequestFlowHeader } from "@/components/consumer/RequestFlowHeader";
+import { IntakeQuestionField, type IntakeQuestionFromApi } from "@/components/consumer/IntakeQuestionField";
 import { trackEvent } from "@/lib/analytics";
+import { stripParenthetical } from "@/lib/utils";
 import type { ServiceCategory, Subcategory } from "@prisma/client";
 
 type CatWithSubs = ServiceCategory & { subcategories: Subcategory[] };
 
-const STEPS = [
-  "zip_category",
-  "service_questions",
-  "schedule",
-  "contact",
-  "review",
-] as const;
+const FLOW_STEPS = ["category", "subcategory", "intake", "contact", "review"] as const;
+
+function parseDisplayIf(displayIfJson: string | null): { fieldKey: string; op: string; value: unknown } | null {
+  if (!displayIfJson) return null;
+  try {
+    const o = JSON.parse(displayIfJson) as { fieldKey?: string; op?: string; value?: unknown };
+    return o?.fieldKey ? { fieldKey: o.fieldKey, op: o.op ?? "EQUALS", value: o.value } : null;
+  } catch {
+    return null;
+  }
+}
+
+function shouldShowQuestion(
+  question: IntakeQuestionFromApi,
+  answers: Record<string, string>
+): boolean {
+  const cond = parseDisplayIf(question.displayIf);
+  if (!cond) return true;
+  const answer = answers[cond.fieldKey];
+  if (cond.op === "EQUALS") return String(answer) === String(cond.value);
+  return false;
+}
 
 export function RequestWizard({
   initialZip,
@@ -32,63 +49,181 @@ export function RequestWizard({
   categories: CatWithSubs[];
 }) {
   const router = useRouter();
-  const [stepIndex, setStepIndex] = useState(0);
+  const [step, setStep] = useState<(typeof FLOW_STEPS)[number]>(() => {
+    if (initialCategorySlug && initialSubcategorySlug) return "intake";
+    if (initialCategorySlug) return "subcategory";
+    return "category";
+  });
   const [zip, setZip] = useState(initialZip);
   const [categorySlug, setCategorySlug] = useState(initialCategorySlug);
   const [subcategorySlug, setSubcategorySlug] = useState(initialSubcategorySlug);
-  const [urgency, setUrgency] = useState<string>("this_week");
   const [answers, setAnswers] = useState<Record<string, string>>({});
-  const [scheduleFrom, setScheduleFrom] = useState("");
-  const [scheduleTo, setScheduleTo] = useState("");
-  const [address, setAddress] = useState("");
-  const [email, setEmail] = useState("");
-  const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
-  const [photoUrls, setPhotoUrls] = useState<string[]>([]);
+  const [contact, setContact] = useState({ name: "", phone: "", email: "", address: "" });
+  const [intakeQuestions, setIntakeQuestions] = useState<IntakeQuestionFromApi[]>([]);
+  const [questionsLoading, setQuestionsLoading] = useState(false);
+  const [questionIndex, setQuestionIndex] = useState(0);
   const [submitting, setSubmitting] = useState(false);
 
   const category = categories.find((c) => c.slug === categorySlug);
   const subcategory = category?.subcategories.find((s) => s.slug === subcategorySlug);
 
-  const progress = ((stepIndex + 1) / STEPS.length) * 100;
+  const visibleQuestions = (() => {
+    const filtered = intakeQuestions.filter((q) => {
+      if (!shouldShowQuestion(q, answers)) return false;
+      const key = q.key ?? (q as { id?: string }).id ?? "";
+      if (zip.length === 5 && key === "zip") return false;
+      return true;
+    });
+    const seenKeys = new Set<string>();
+    const seenLabels = new Set<string>();
+    const deduped = filtered.filter((q) => {
+      const key = q.key ?? (q as { id?: string }).id ?? "";
+      if (seenKeys.has(key)) return false;
+      const labelNorm = (q.label ?? "").trim().toLowerCase();
+      if (labelNorm && seenLabels.has(labelNorm)) return false;
+      seenKeys.add(key);
+      if (labelNorm) seenLabels.add(labelNorm);
+      return true;
+    });
+    // Contact & address are on a single contact slide only — never show as intake slides
+    const contactOnlyKeys = new Set([
+      "address",
+      "name",
+      "phone",
+      "email",
+      "contact_name",
+      "contact_phone",
+      "contact_email",
+      "full_name",
+      "service_address",
+    ]);
+    return deduped.filter((q) => {
+      const key = (q.key ?? (q as { id?: string }).id ?? "").toLowerCase();
+      return !contactOnlyKeys.has(key);
+    });
+  })();
+  const currentQuestion = visibleQuestions[questionIndex];
+  const isLastQuestion = questionIndex >= visibleQuestions.length - 1;
 
-  const handleNext = useCallback(() => {
-    if (stepIndex < STEPS.length - 1) setStepIndex((i) => i + 1);
-  }, [stepIndex]);
+  const requestUrl = zip ? `/request?zip=${zip}` : "/request";
 
-  const handleBack = useCallback(() => {
-    if (stepIndex > 0) setStepIndex((i) => i - 1);
-  }, [stepIndex]);
+  const progressPercent =
+    step === "category"
+      ? 20
+      : step === "subcategory"
+        ? 40
+        : step === "intake"
+          ? visibleQuestions.length
+            ? 40 + (30 * (questionIndex + 1)) / visibleQuestions.length
+            : 70
+          : step === "contact"
+            ? 90
+            : 100;
+
+  useEffect(() => {
+    if (step !== "intake" || !categorySlug || !subcategorySlug) return;
+    let cancelled = false;
+    setQuestionsLoading(true);
+    fetch(
+      `/api/taxonomy/questions?categorySlug=${encodeURIComponent(categorySlug)}&subcategorySlug=${encodeURIComponent(subcategorySlug)}`
+    )
+      .then((r) => r.json())
+      .then((data: { questions?: IntakeQuestionFromApi[] }) => {
+        if (cancelled) return;
+        setQuestionsLoading(false);
+        if (!data.questions?.length) {
+          setIntakeQuestions([]);
+          setQuestionIndex(0);
+          return;
+        }
+        setIntakeQuestions(
+          data.questions.map((q) => ({
+            ...q,
+            key: q.key ?? (q as { id?: string }).id ?? "",
+          }))
+        );
+        setQuestionIndex(0);
+      })
+      .catch(() => {
+        if (!cancelled) setQuestionsLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [step, categorySlug, subcategorySlug]);
+
+  const goToCategory = useCallback(() => setStep("category"), []);
+  const goToSubcategory = useCallback(() => setStep("subcategory"), []);
+  const goBack = useCallback(() => {
+    if (step === "subcategory") goToCategory();
+    else if (step === "intake") goToSubcategory();
+    else if (step === "contact") {
+      if (visibleQuestions.length > 0) setQuestionIndex(visibleQuestions.length - 1);
+      setStep("intake");
+    } else if (step === "review") setStep("contact");
+  }, [step, visibleQuestions.length]);
+
+  const handleSelectCategory = (slug: string) => {
+    setCategorySlug(slug);
+    setSubcategorySlug("");
+    setStep("subcategory");
+  };
+
+  const handleSelectSubcategory = (slug: string) => {
+    setSubcategorySlug(slug);
+    setStep("intake");
+  };
+
+  const handleIntakeNext = () => {
+    if (isLastQuestion) setStep("contact");
+    else setQuestionIndex((i) => i + 1);
+  };
+
+  const handleIntakeBack = () => {
+    if (questionIndex > 0) setQuestionIndex((i) => i - 1);
+    else setStep("subcategory");
+  };
+
+  const handleAnswerChange = (val: string) => {
+    if (!currentQuestion) return;
+    const key = currentQuestion.key;
+    setAnswers((a) => ({ ...a, [key]: val }));
+    if (currentQuestion.type === "select") {
+      setTimeout(() => {
+        if (isLastQuestion) setStep("contact");
+        else setQuestionIndex((i) => i + 1);
+      }, 0);
+    }
+  };
 
   const handleSubmit = async () => {
-    if (!zip || !categorySlug || !subcategorySlug || !subcategory) {
+    if (!zip || zip.length !== 5 || !categorySlug || !subcategorySlug) {
       return;
     }
     setSubmitting(true);
-    trackEvent("wizard_start", { category: categorySlug, subcategory: subcategorySlug });
+    trackEvent("wizard_submit", { category: categorySlug, subcategory: subcategorySlug });
     try {
-      const res = await fetch("/api/request", {
+      const timeParts = answers.time_window?.split("|") ?? [];
+      const res = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          zip,
           categorySlug,
           subcategorySlug,
-          urgency,
+          zip,
           answers,
-          scheduleFrom: scheduleFrom || null,
-          scheduleTo: scheduleTo || null,
-          address,
-          email,
-          name,
-          phone,
-          photoUrls,
+          contact: contact.name || contact.phone || contact.email ? { name: contact.name, phone: contact.phone, email: contact.email } : undefined,
+          address: (contact.address || answers.address) ?? undefined,
+          urgency: answers.urgency ?? undefined,
+          scheduleFrom: (answers.scheduleFrom ?? timeParts[0]) ?? undefined,
+          scheduleTo: (answers.scheduleTo ?? timeParts[1]) ?? undefined,
+          photoUrls: answers.photos ? [answers.photos] : undefined,
         }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "Failed to submit");
       trackEvent("request_submitted", { requestId: data.id }, { requestId: data.id });
-      router.push(`/request/${data.id}`);
+      router.push(`/request/${data.requestId ?? data.id}`);
     } catch (e) {
       alert((e as Error).message);
     } finally {
@@ -98,167 +233,220 @@ export function RequestWizard({
 
   return (
     <div className="space-y-8">
-      <Progress.Root value={progress} className="h-2 w-full overflow-hidden rounded-full bg-gray-200">
-        <Progress.Indicator
-          className="h-full bg-ally-primary transition-transform duration-300"
-          style={{ width: `${progress}%` }}
+      {step !== "category" && (
+        <RequestFlowHeader
+          title={
+            step === "subcategory"
+              ? stripParenthetical(category?.name ?? "Service")
+              : step === "intake"
+                ? stripParenthetical(subcategory?.name ?? "Details")
+                : step === "contact"
+                  ? "Contact information"
+                  : "Review your request"
+          }
+          showChangeSearch={step === "subcategory" || step === "intake" || step === "contact" || step === "review"}
+          onBack={goBack}
+          onChangeSearch={step === "subcategory" ? goToCategory : step === "intake" ? goToSubcategory : goToSubcategory}
+          progressPercent={progressPercent}
+          requestUrl={requestUrl}
         />
-      </Progress.Root>
+      )}
 
-      {STEPS[stepIndex] === "zip_category" && (
+      {step === "category" && (
         <div className="space-y-6">
-          <div>
-            <Label>ZIP code</Label>
-            <Input
-              value={zip}
-              onChange={(e) => setZip(e.target.value.replace(/\D/g, "").slice(0, 5))}
-              placeholder="30303"
-              maxLength={5}
-            />
-          </div>
-          <div>
-            <Label>Service category</Label>
-            <select
-              className="input-field"
-              value={categorySlug}
-              onChange={(e) => {
-                setCategorySlug(e.target.value);
-                setSubcategorySlug("");
-              }}
-            >
-              <option value="">Select category</option>
-              {categories.map((c) => (
-                <option key={c.id} value={c.slug}>{c.name}</option>
-              ))}
-            </select>
-          </div>
-          {category && (
+          <h2 className="text-xl font-semibold text-gray-900">What do you need help with?</h2>
+          {!zip && (
             <div>
-              <Label>Service</Label>
-              <select
-                className="input-field"
-                value={subcategorySlug}
-                onChange={(e) => setSubcategorySlug(e.target.value)}
-              >
-                <option value="">Select service</option>
-                {category.subcategories.map((s) => (
-                  <option key={s.id} value={s.slug}>{s.name}</option>
-                ))}
-              </select>
+              <Label>ZIP code</Label>
+              <Input
+                value={zip}
+                onChange={(e) => setZip(e.target.value.replace(/\D/g, "").slice(0, 5))}
+                placeholder="30303"
+                maxLength={5}
+                className="input-field mt-1"
+              />
             </div>
           )}
-          <div>
-            <Label>Urgency</Label>
-            <select className="input-field" value={urgency} onChange={(e) => setUrgency(e.target.value)}>
-              <option value="asap">ASAP</option>
-              <option value="this_week">This week</option>
-              <option value="flexible">Flexible</option>
-            </select>
+          <div className="grid gap-2 sm:grid-cols-2">
+            {categories.map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                onClick={() => handleSelectCategory(c.slug)}
+                className="flex items-center justify-between rounded-xl border border-gray-200 bg-white p-4 text-left shadow-sm transition hover:border-[var(--ally-accent)] hover:shadow"
+              >
+                <span className="font-medium text-gray-900">{stripParenthetical(c.name)}</span>
+                <span className="text-gray-400">→</span>
+              </button>
+            ))}
+          </div>
+          )}
+        </div>
+      )}
+
+      {step === "subcategory" && !category && (
+        <div className="space-y-4">
+          <p className="text-gray-600">Category not found. Please choose again.</p>
+          <Button onClick={goToCategory}>Choose category</Button>
+        </div>
+      )}
+
+      {step === "subcategory" && category && (
+        <div className="space-y-6">
+          <h2 className="text-xl font-semibold text-gray-900">Choose a service</h2>
+          <div className="space-y-1 rounded-lg border border-gray-200 bg-white overflow-hidden">
+            {category.subcategories.map((s) => (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => handleSelectSubcategory(s.slug)}
+                className="flex w-full items-center gap-3 px-4 py-3 text-left border-b border-gray-100 last:border-b-0 hover:bg-gray-50"
+              >
+                <span className="h-4 w-4 rounded-full border-2 border-gray-300" />
+                <span className="text-gray-900">{s.name}</span>
+              </button>
+            ))}
           </div>
         </div>
       )}
 
-      {STEPS[stepIndex] === "service_questions" && subcategory && (
+      {step === "intake" && currentQuestion && (
+        <>
+          <div className="min-h-[200px] pb-24 sm:pb-0">
+            <IntakeQuestionField
+              question={currentQuestion}
+              value={answers[currentQuestion.key] ?? ""}
+              onChange={handleAnswerChange}
+            />
+          </div>
+          <div className="mt-8 hidden gap-3 sm:mt-10 sm:flex">
+            <Button variant="secondary" onClick={handleIntakeBack} className="flex-1">
+              Back
+            </Button>
+            <Button onClick={handleIntakeNext} className="flex-1">
+              Next
+            </Button>
+          </div>
+          <div className="fixed bottom-0 left-0 right-0 flex gap-3 border-t border-gray-200 bg-white p-4 sm:hidden z-10">
+            <Button variant="secondary" onClick={handleIntakeBack} className="flex-1">
+              Back
+            </Button>
+            <Button onClick={handleIntakeNext} className="flex-1">
+              Next
+            </Button>
+          </div>
+        </>
+      )}
+
+      {step === "intake" && !currentQuestion && !questionsLoading && visibleQuestions.length === 0 && (
         <div className="space-y-4">
-          <p className="text-sm text-gray-600">A few details help pros give you better quotes.</p>
-          {(subcategory as { intakeQuestions?: { key: string; label: string; type: string; options?: string | null }[] }).intakeQuestions?.map((q) => (
-            <div key={q.key}>
-              <Label>{q.label}</Label>
-              {q.type === "photo" ? (
-                <p className="text-sm text-gray-500">You can upload photos after submitting.</p>
-              ) : q.type === "select" && q.options ? (
-                <select
-                  className="input-field"
-                  value={answers[q.key] ?? ""}
-                  onChange={(e) => setAnswers((a) => ({ ...a, [q.key]: e.target.value }))}
-                >
-                  <option value="">Select...</option>
-                  {(function () {
-                    try {
-                      const opts = JSON.parse(q.options as string);
-                      return Array.isArray(opts) ? opts.map((opt: string) => (
-                        <option key={opt} value={opt}>{opt}</option>
-                      )) : null;
-                    } catch {
-                      return null;
-                    }
-                  })()}
-                </select>
-              ) : (
-                <Input
-                  value={answers[q.key] ?? ""}
-                  onChange={(e) => setAnswers((a) => ({ ...a, [q.key]: e.target.value }))}
-                  placeholder={q.label}
-                />
-              )}
+          <p className="text-gray-600">No additional questions.</p>
+          <Button onClick={() => setStep("contact")}>Continue</Button>
+        </div>
+      )}
+
+      {step === "intake" && questionsLoading && (
+        <div className="py-12 text-center text-gray-500">Loading questions...</div>
+      )}
+
+      {step === "contact" && (
+        <div className="space-y-6">
+          <h2 className="text-xl font-semibold text-gray-900">Contact & service address</h2>
+          <div className="space-y-4">
+            <div>
+              <Label>Full Name</Label>
+              <Input
+                value={contact.name}
+                onChange={(e) => setContact((c) => ({ ...c, name: e.target.value }))}
+                placeholder="Your name"
+                className="input-field mt-1"
+              />
             </div>
-          )) ?? null}
-          <div>
-            <Label>Address (street, city)</Label>
-            <Input value={address} onChange={(e) => setAddress(e.target.value)} placeholder="123 Main St, Atlanta" />
+            <div>
+              <Label>Phone number</Label>
+              <Input
+                type="tel"
+                value={contact.phone}
+                onChange={(e) => setContact((c) => ({ ...c, phone: e.target.value }))}
+                placeholder="(555) 123-4567"
+                className="input-field mt-1"
+              />
+            </div>
+            <div>
+              <Label>Email</Label>
+              <Input
+                type="email"
+                value={contact.email}
+                onChange={(e) => setContact((c) => ({ ...c, email: e.target.value }))}
+                placeholder="you@example.com"
+                className="input-field mt-1"
+              />
+            </div>
+            <div>
+              <Label>Service address</Label>
+              <Input
+                value={contact.address}
+                onChange={(e) => setContact((c) => ({ ...c, address: e.target.value }))}
+                placeholder="Street, city, state"
+                className="input-field mt-1"
+              />
+            </div>
+          </div>
+          <div className="flex gap-3">
+            <Button variant="secondary" onClick={goBack} className="flex-1">
+              Back
+            </Button>
+            <Button onClick={() => setStep("review")} className="flex-1">
+              Next
+            </Button>
           </div>
         </div>
       )}
 
-      {STEPS[stepIndex] === "schedule" && (
-        <div className="space-y-4">
-          <div>
-            <Label>Preferred start date</Label>
-            <Input type="date" value={scheduleFrom} onChange={(e) => setScheduleFrom(e.target.value)} />
+      {step === "review" && (
+        <div className="space-y-6">
+          <div className="rounded-xl border border-gray-200 bg-white p-4 space-y-2">
+            <p className="font-medium text-gray-900">{stripParenthetical(category?.name ?? "")} → {stripParenthetical(subcategory?.name ?? "")}</p>
+            <p className="text-sm text-gray-500">ZIP: {zip}</p>
+            {(contact.name || contact.phone || contact.email) && (
+              <p className="text-sm text-gray-600">
+                Contact: {[contact.name, contact.phone, contact.email].filter(Boolean).join(" · ")}
+              </p>
+            )}
+            {(contact.address || answers.address) && (
+              <p className="text-sm text-gray-600">Address: {contact.address || answers.address}</p>
+            )}
+            {Object.keys(answers).filter((k) => answers[k]).length > 0 && (
+              <div className="mt-3 pt-3 border-t border-gray-100">
+                <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-2">Your answers</p>
+                <ul className="text-sm text-gray-700 space-y-1">
+                  {Object.entries(answers)
+                    .filter(([, v]) => v)
+                    .map(([k, v]) => {
+                      const label = intakeQuestions.find((q) => (q.key ?? q.id) === k)?.label ?? k;
+                      return (
+                        <li key={k}>
+                          <span className="text-gray-500">{label}:</span> {String(v)}
+                        </li>
+                      );
+                    })}
+                </ul>
+              </div>
+            )}
           </div>
-          <div>
-            <Label>Preferred end date</Label>
-            <Input type="date" value={scheduleTo} onChange={(e) => setScheduleTo(e.target.value)} />
-          </div>
-        </div>
-      )}
-
-      {STEPS[stepIndex] === "contact" && (
-        <div className="space-y-4">
-          <div>
-            <Label>Name</Label>
-            <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" />
-          </div>
-          <div>
-            <Label>Email</Label>
-            <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />
-          </div>
-          <div>
-            <Label>Phone</Label>
-            <Input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="(555) 123-4567" />
-          </div>
-        </div>
-      )}
-
-      {STEPS[stepIndex] === "review" && (
-        <div className="card p-6 space-y-2">
-          <p><strong>ZIP:</strong> {zip}</p>
-          <p><strong>Service:</strong> {category?.name} → {subcategory?.name}</p>
-          <p><strong>Urgency:</strong> {urgency}</p>
-          <p><strong>Address:</strong> {address || "—"}</p>
-          <p><strong>Schedule:</strong> {scheduleFrom || "—"} to {scheduleTo || "—"}</p>
-          <p><strong>Contact:</strong> {name}, {email}, {phone}</p>
-        </div>
-      )}
-
-      <div className="flex justify-between pt-4">
-        <Button variant="ghost" onClick={handleBack} disabled={stepIndex === 0}>
-          Back
-        </Button>
-        {STEPS[stepIndex] !== "review" ? (
-          <Button onClick={handleNext}>Next</Button>
-        ) : (
-          <Button onClick={handleSubmit} disabled={submitting}>
+          <Button className="w-full" size="lg" onClick={handleSubmit} disabled={submitting}>
             {submitting ? "Submitting..." : "Submit request"}
           </Button>
-        )}
-      </div>
+        </div>
+      )}
 
-      <div className="fixed bottom-0 left-0 right-0 p-4 bg-white border-t sm:hidden">
-        <Button className="w-full" onClick={stepIndex < STEPS.length - 1 ? handleNext : handleSubmit} disabled={submitting}>
-          {STEPS[stepIndex] === "review" ? "Submit request" : "Next"}
-        </Button>
-      </div>
+      {step === "category" && (
+        <div className="pt-4">
+          <Link href="/" className="text-sm text-[var(--ally-accent)] hover:underline">
+            ← Back to home
+          </Link>
+        </div>
+      )}
     </div>
   );
 }

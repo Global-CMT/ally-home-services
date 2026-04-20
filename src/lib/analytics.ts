@@ -3,8 +3,11 @@ import { prisma } from "./db";
 export type EventName =
   | "page_view"
   | "zip_entered"
+  | "location_detected"
+  | "hero_search"
   | "category_click"
   | "wizard_start"
+  | "wizard_submit"
   | "wizard_step"
   | "request_submitted"
   | "bids_view"

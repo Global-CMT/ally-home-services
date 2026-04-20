@@ -1,5 +1,6 @@
 import { PrismaClient } from "@prisma/client";
 import { hash } from "bcryptjs";
+import { seedTaxonomyFromJson } from "./seed-taxonomy-from-json";
 import {
   ALLY_SEED,
   MARKET_KEY_TO_SLUG,
@@ -55,9 +56,15 @@ async function main() {
     update: {},
   });
 
-  const subcategoryIds: { id: string }[] = [];
+  let subcategoryIds: { id: string }[] = [];
 
-  // ---- Categories & Subcategories ----
+  // ---- Taxonomy: prefer JSON seed (src/data/services-taxonomy.seed.json), else ALLY_SEED ----
+  const jsonSeedResult = await seedTaxonomyFromJson(prisma, atlantaMarket.id);
+  if (jsonSeedResult) {
+    subcategoryIds = jsonSeedResult.subcategoryIds.map((id) => ({ id }));
+    console.log("Taxonomy loaded from services-taxonomy.seed.json");
+  } else {
+  // ---- Categories & Subcategories (ALLY_SEED) ----
   for (const cat of ALLY_SEED.categories) {
     const categorySlug = keyToSlug(cat.key);
     const category = await prisma.serviceCategory.upsert({
@@ -201,6 +208,7 @@ async function main() {
       }
     }
   }
+  }
 
   // ---- Subscription plan ----
   await prisma.subscriptionPlan.upsert({
@@ -275,7 +283,7 @@ async function main() {
     update: {},
   });
 
-  console.log("Seed complete. Ally seed version:", ALLY_SEED.version);
+  console.log("Seed complete.", jsonSeedResult ? "Taxonomy from JSON." : `Ally seed version: ${ALLY_SEED.version}`);
   console.log("Market:", atlantaMarket.id);
   console.log("Admin: admin@allyhomeserv.com / password");
   console.log("Vendor: pro@example.com / password");

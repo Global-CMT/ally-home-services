@@ -17,3 +17,9 @@ export function formatPrice(cents: number): string {
 export function formatPriceRange(lowCents: number, highCents: number): string {
   return `${formatPrice(lowCents)}–${formatPrice(highCents)}`;
 }
+
+/** Remove parenthetical content from service names; e.g. "House Cleaning (recurring/deep)" → "House Cleaning" */
+export function stripParenthetical(name: string): string {
+  if (typeof name !== "string") return "";
+  return name.replace(/\s*\([^)]*\)/g, "").trim();
+}

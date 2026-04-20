@@ -18,20 +18,25 @@ export default async function RequestPage({
   const categorySlug = (params.category ?? "").toString();
   const subcategorySlug = (params.subcategory ?? "").toString();
 
-  const [categories, market] = await Promise.all([
-    getCategoriesWithSubcategories(),
-    zip.length === 5 ? getMarketForZip(zip) : Promise.resolve(null),
-  ]);
+  let categories: Awaited<ReturnType<typeof getCategoriesWithSubcategories>> = [];
+  try {
+    const [cats, market] = await Promise.all([
+      getCategoriesWithSubcategories(),
+      zip.length === 5 ? getMarketForZip(zip) : Promise.resolve(null),
+    ]);
+    categories = cats ?? [];
 
-  if (zip.length === 5 && !market) {
-    redirect("/?error=zip");
+    if (zip.length === 5 && !market) {
+      redirect("/?error=zip");
+    }
+  } catch (e) {
+    console.error("Request page data load failed:", e);
   }
 
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
-      <main className="flex-1 mx-auto w-full max-w-2xl px-4 py-8">
-        <h1 className="text-2xl font-semibold text-gray-900 mb-6">Tell us what you need</h1>
+      <main className="flex-1 mx-auto w-full max-w-2xl px-4 py-6 pb-24">
         <RequestWizard
           initialZip={zip}
           initialCategorySlug={categorySlug}

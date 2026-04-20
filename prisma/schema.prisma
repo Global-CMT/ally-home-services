@@ -317,6 +317,7 @@ model IntakeQuestion {
   validation     String?  // JSON: min, max, maxFiles, allowedMimeTypes, etc.
   displayIf      String?  // JSON: conditional display { fieldKey, op, value }
   stepKey        String?  // wizard step key for grouping
+  // mapping stored in validation JSON as { mapping: "job.size_sqft" } when present
   @@unique([subcategoryId, key])
 }
 

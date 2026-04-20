@@ -1,13 +1,32 @@
 import Link from "next/link";
 import { Header } from "@/components/layout/Header";
 import { ServiceGrid } from "@/components/consumer/ServiceGrid";
-import { HeroZip } from "@/components/consumer/HeroZip";
+import { HeroSearch } from "@/components/consumer/HeroSearch";
+import type { ServiceOption } from "@/components/consumer/HeroSearch";
 import { TrustBlock } from "@/components/consumer/TrustBlock";
 import { getCategoriesWithSubcategories } from "@/lib/taxonomy";
 import { getOrCreateAtlantaMarket } from "@/lib/market";
 import { prisma } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
+
+function buildServiceOptions(
+  categories: Awaited<ReturnType<typeof getCategoriesWithSubcategories>>
+): ServiceOption[] {
+  const options: ServiceOption[] = [];
+  for (const cat of categories ?? []) {
+    const subs = Array.isArray(cat.subcategories) ? cat.subcategories : [];
+    for (const sub of subs) {
+      options.push({
+        categorySlug: cat.slug,
+        categoryName: cat.name,
+        subcategorySlug: sub.slug,
+        subcategoryName: sub.name,
+      });
+    }
+  }
+  return options;
+}
 
 export default async function HomePage() {
   let categories: Awaited<ReturnType<typeof getCategoriesWithSubcategories>> = [];
@@ -30,22 +49,26 @@ export default async function HomePage() {
     console.error("HomePage data load failed:", e);
   }
 
+  const serviceOptions = buildServiceOptions(categories);
+
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
       <main className="flex-1">
-        {/* Hero - CertaPro-inspired */}
+        {/* Hero - Angi-style card with service search + location-aware ZIP */}
         <section className="relative bg-gradient-to-br from-ally-primary to-ally-accent text-white">
           <div className="absolute inset-0 bg-black/10" />
-          <div className="relative mx-auto max-w-5xl px-4 py-20 sm:py-28 text-center">
-            <h1 className="font-display text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
+          <div className="relative mx-auto max-w-5xl px-4 py-16 sm:py-20">
+            <h1 className="font-display text-4xl font-bold tracking-tight text-center sm:text-5xl md:text-6xl">
               We Do The Haggling.
             </h1>
-            <p className="mt-4 text-lg text-white/90 sm:text-xl max-w-2xl mx-auto">
-              Get matched with verified pros in 60 seconds. Typical pricing upfront. No surprise quotes.
+            <p className="mt-4 text-center text-lg text-white/90 sm:text-xl max-w-2xl mx-auto">
+              Get matched with verified pros in 60 seconds.
             </p>
-            <HeroZip />
-            <p className="mt-4 text-sm text-white/80">
+            <div className="mt-10 flex justify-center">
+              <HeroSearch serviceOptions={serviceOptions} />
+            </div>
+            <p className="mt-6 text-center text-sm text-white/80">
               Serving Metro Atlanta · 25-mile radius
             </p>
           </div>
@@ -61,7 +84,7 @@ export default async function HomePage() {
               <code className="bg-amber-100 px-1">npx prisma db seed</code>. Restart the dev server after changing .env.
             </div>
           )}
-          <h2 className="text-2xl font-semibold text-gray-900 mb-8">Popular services</h2>
+          <h2 className="text-2xl font-semibold text-gray-900 mb-8">Popular services in your area</h2>
           <ServiceGrid
             categories={categories}
             typicalMap={typicalMap}
